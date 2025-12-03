@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:stc-prototype.web.app)",
+      "Bash(move index.html app.html)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EG STC CalWin - Interactive Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container with-sidebar">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">EG</div>
+                <span class="logo-text">STC CalWin</span>
+            </div>
+            <div class="header-center">
+                <span class="demo-badge">Interactive Demo</span>
+            </div>
+            <div class="user-info">
+                <span id="current-user">Lars Printz</span>
+                <div class="avatar" id="user-avatar">LP</div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>User Journeys</h3>
+                <p class="sidebar-subtitle">Select a scenario to explore</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="journey-group active" data-journey="pricing">
+                    <div class="journey-header">
+                        <span class="journey-icon">💰</span>
+                        <span class="journey-title">Trust-First Pricing</span>
+                    </div>
+                    <div class="journey-sublinks">
+                        <a href="#" class="journey-link active" data-view="materials">
+                            <span class="link-icon">📊</span>
+                            Material Pricing & Confidence
+                        </a>
+                        <a href="#" class="journey-link" data-view="labor">
+                            <span class="link-icon">⚖️</span>
+                            Labor Rates & Compliance
+                        </a>
+                    </div>
+                </div>
+
+                <div class="journey-group" data-journey="units">
+                    <div class="journey-header">
+                        <span class="journey-icon">🔧</span>
+                        <span class="journey-title">Units & Assemblies</span>
+                    </div>
+                    <div class="journey-sublinks">
+                        <a href="#" class="journey-link" data-view="units-search">
+                            <span class="link-icon">🔍</span>
+                            Smart Search & Filtering
+                        </a>
+                        <a href="#" class="journey-link" data-view="units-tiers">
+                            <span class="link-icon">📦</span>
+                            Unit Tiers & Preview
+                        </a>
+                        <a href="#" class="journey-link" data-view="units-custom">
+                            <span class="link-icon">⚙️</span>
+                            Custom Units & Favorites
+                        </a>
+                    </div>
+                </div>
+
+                <div class="journey-group" data-journey="tender">
+                    <div class="journey-header">
+                        <span class="journey-icon">📄</span>
+                        <span class="journey-title">AI Tender Import</span>
+                        <span class="journey-badge">New</span>
+                    </div>
+                    <div class="journey-sublinks">
+                        <a href="#" class="journey-link" data-view="tender-upload">
+                            <span class="link-icon">📤</span>
+                            Upload Tender
+                        </a>
+                        <a href="#" class="journey-link" data-view="tender-processing">
+                            <span class="link-icon">🤖</span>
+                            AI Processing
+                        </a>
+                        <a href="#" class="journey-link" data-view="tender-preview">
+                            <span class="link-icon">✏️</span>
+                            Preview & Correct
+                        </a>
+                        <a href="#" class="journey-link" data-view="tender-success">
+                            <span class="link-icon">✅</span>
+                            Import Complete
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-back">← Back to Landing</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Materials View (User Journey 1) -->
+            <div id="materials-view" class="view active">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">Trust-First Pricing > Material Pricing</div>
+                        <h1>Material Pricing & Confidence Indicators</h1>
+                        <p class="view-description">Transparent cost prices with real-time freshness indicators and rebate transparency</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="refresh-all-btn">
+                            <span class="icon">🔄</span>
+                            Refresh All Prices
+                        </button>
+                        <div class="search-box">
+                            <input type="text" placeholder="Search materials..." id="search-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Status Summary -->
+                <div class="status-summary">
+                    <div class="status-card status-fresh">
+                        <div class="status-number">124</div>
+                        <div class="status-label">Fresh Prices (&lt;7 days)</div>
+                    </div>
+                    <div class="status-card status-aging">
+                        <div class="status-number">38</div>
+                        <div class="status-label">Aging Prices (7-30 days)</div>
+                    </div>
+                    <div class="status-card status-stale">
+                        <div class="status-number">12</div>
+                        <div class="status-label">Stale Prices (&gt;30 days)</div>
+                    </div>
+                </div>
+
+                <!-- Materials Table -->
+                <div class="materials-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Supplier</th>
+                                <th>Cost Price (incl. rebates)</th>
+                                <th>List Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Material Row 1 - Fresh -->
+                            <tr class="material-row" data-freshness="fresh">
+                                <td>
+                                    <div class="material-info">
+                                        <div class="material-name">PEX Pipe 16mm x 100m</div>
+                                        <div class="material-code">SKU: PEX-16-100</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="supplier-name">Kemp & Lauridsen</div>
+                                </td>
+                                <td>
+                                    <div class="price-display">
+                                        <div class="cost-price">DKK 1,245</div>
+                                        <div class="rebate-info">18% rebate applied</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="list-price">DKK 1,518</div>
+                                </td>
+                                <td>
+                                    <div class="confidence-indicator fresh" title="Updated 3 days ago">
+                                        <span class="indicator-dot"></span>
+                                        <span class="indicator-text">Updated 3 days ago</span>
+                                        <div class="indicator-badge verified">✓ Verified</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-icon" onclick="showRebateBreakdown(1)" title="View rebate details">
+                                        <span>📊</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="showSupplierComparison(1)" title="Compare suppliers">
+                                        <span>⚖️</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="refreshPrice(1)" title="Refresh price">
+                                        <span>🔄</span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Material Row 2 - Aging -->
+                            <tr class="material-row" data-freshness="aging">
+                                <td>
+                                    <div class="material-info">
+                                        <div class="material-name">Copper Pipe 22mm x 5m</div>
+                                        <div class="material-code">SKU: CU-22-5</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="supplier-name">AC Nielsen</div>
+                                </td>
+                                <td>
+                                    <div class="price-display">
+                                        <div class="cost-price">DKK 342</div>
+                                        <div class="rebate-info">12% rebate applied</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="list-price">DKK 389</div>
+                                </td>
+                                <td>
+                                    <div class="confidence-indicator aging" title="Updated 18 days ago">
+                                        <span class="indicator-dot"></span>
+                                        <span class="indicator-text">Updated 18 days ago</span>
+                                        <div class="indicator-badge verified">✓ Verified</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-icon" onclick="showRebateBreakdown(2)" title="View rebate details">
+                                        <span>📊</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="showSupplierComparison(2)" title="Compare suppliers">
+                                        <span>⚖️</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="refreshPrice(2)" title="Refresh price">
+                                        <span>🔄</span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Material Row 3 - Stale -->
+                            <tr class="material-row" data-freshness="stale">
+                                <td>
+                                    <div class="material-info">
+                                        <div class="material-name">Radiator Valve 1/2" Angled</div>
+                                        <div class="material-code">SKU: RAD-VALVE-12A</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="supplier-name">VVS Engros</div>
+                                </td>
+                                <td>
+                                    <div class="price-display">
+                                        <div class="cost-price warning">DKK 156</div>
+                                        <div class="rebate-info">15% rebate applied</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="list-price">DKK 183</div>
+                                </td>
+                                <td>
+                                    <div class="confidence-indicator stale" title="Updated 45 days ago - verify before use">
+                                        <span class="indicator-dot"></span>
+                                        <span class="indicator-text">Updated 45 days ago</span>
+                                        <div class="indicator-badge warning">⚠️ Verify</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-icon" onclick="showRebateBreakdown(3)" title="View rebate details">
+                                        <span>📊</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="showSupplierComparison(3)" title="Compare suppliers">
+                                        <span>⚖️</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="refreshPrice(3)" title="Refresh price">
+                                        <span>🔄</span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Material Row 4 - Fresh with estimated price -->
+                            <tr class="material-row" data-freshness="fresh">
+                                <td>
+                                    <div class="material-info">
+                                        <div class="material-name">Brass Elbow 15mm 90°</div>
+                                        <div class="material-code">SKU: BR-ELB-15-90</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="supplier-name">Kemp & Lauridsen</div>
+                                </td>
+                                <td>
+                                    <div class="price-display">
+                                        <div class="cost-price">DKK 23.50</div>
+                                        <div class="rebate-info">18% rebate applied</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="list-price">DKK 28.66</div>
+                                </td>
+                                <td>
+                                    <div class="confidence-indicator fresh" title="Updated 5 days ago">
+                                        <span class="indicator-dot"></span>
+                                        <span class="indicator-text">Updated 5 days ago</span>
+                                        <div class="indicator-badge estimated">⚠️ Estimated</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-icon" onclick="showRebateBreakdown(4)" title="View rebate details">
+                                        <span>📊</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="showSupplierComparison(4)" title="Compare suppliers">
+                                        <span>⚖️</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="refreshPrice(4)" title="Refresh price">
+                                        <span>🔄</span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Material Row 5 - Fresh -->
+                            <tr class="material-row" data-freshness="fresh">
+                                <td>
+                                    <div class="material-info">
+                                        <div class="material-name">Insulation Pipe 22mm x 2m</div>
+                                        <div class="material-code">SKU: INS-22-2</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="supplier-name">AC Nielsen</div>
+                                </td>
+                                <td>
+                                    <div class="price-display">
+                                        <div class="cost-price">DKK 45.80</div>
+                                        <div class="rebate-info">12% rebate applied</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="list-price">DKK 52.05</div>
+                                </td>
+                                <td>
+                                    <div class="confidence-indicator fresh" title="Updated 2 days ago">
+                                        <span class="indicator-dot"></span>
+                                        <span class="indicator-text">Updated 2 days ago</span>
+                                        <div class="indicator-badge verified">✓ Verified</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-icon" onclick="showRebateBreakdown(5)" title="View rebate details">
+                                        <span>📊</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="showSupplierComparison(5)" title="Compare suppliers">
+                                        <span>⚖️</span>
+                                    </button>
+                                    <button class="btn-icon" onclick="refreshPrice(5)" title="Refresh price">
+                                        <span>🔄</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Labor Rates View (User Journey 1) -->
+            <div id="labor-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">Trust-First Pricing > Labor Rates</div>
+                        <h1>Labor Rates & Akkord Calculation</h1>
+                        <p class="view-description">Union-compliant labor rates matching published wage tariffs exactly</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <span class="icon">📄</span>
+                            View Published Wage Tariffs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Labor Rate Cards -->
+                <div class="labor-cards">
+                    <!-- Standard Labor -->
+                    <div class="labor-card">
+                        <div class="labor-card-header">
+                            <h3>Standard Labor</h3>
+                            <div class="compliance-badge verified">✓ Union Verified</div>
+                        </div>
+                        <div class="labor-rate-display">
+                            <div class="rate-value">DKK 385.50</div>
+                            <div class="rate-unit">per hour</div>
+                        </div>
+                        <div class="labor-breakdown">
+                            <div class="breakdown-row">
+                                <span>Base wage:</span>
+                                <span>DKK 245.00</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Social costs (45%):</span>
+                                <span>DKK 110.25</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Overhead:</span>
+                                <span>DKK 30.25</span>
+                            </div>
+                        </div>
+                        <div class="labor-source">
+                            <div class="source-label">Source:</div>
+                            <div class="source-value">TEKNIQ Overenskomst 2024-2027</div>
+                            <div class="source-date">Effective: 1 March 2024</div>
+                        </div>
+                    </div>
+
+                    <!-- Overtime Labor -->
+                    <div class="labor-card">
+                        <div class="labor-card-header">
+                            <h3>Overtime (Overtidstillæg)</h3>
+                            <div class="compliance-badge verified">✓ Union Verified</div>
+                        </div>
+                        <div class="labor-rate-display">
+                            <div class="rate-value">DKK 485.20</div>
+                            <div class="rate-unit">per hour</div>
+                        </div>
+                        <div class="labor-breakdown">
+                            <div class="breakdown-row">
+                                <span>Base wage:</span>
+                                <span>DKK 245.00</span>
+                            </div>
+                            <div class="breakdown-row highlight">
+                                <span>Overtime supplement (50%):</span>
+                                <span>DKK 122.50</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Social costs (45%):</span>
+                                <span>DKK 87.45</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Overhead:</span>
+                                <span>DKK 30.25</span>
+                            </div>
+                        </div>
+                        <div class="labor-source">
+                            <div class="source-label">Source:</div>
+                            <div class="source-value">TEKNIQ Overenskomst 2024-2027, §12</div>
+                            <div class="source-date">Effective: 1 March 2024</div>
+                        </div>
+                    </div>
+
+                    <!-- Weekend Labor -->
+                    <div class="labor-card">
+                        <div class="labor-card-header">
+                            <h3>Weekend Work</h3>
+                            <div class="compliance-badge verified">✓ Union Verified</div>
+                        </div>
+                        <div class="labor-rate-display">
+                            <div class="rate-value">DKK 577.50</div>
+                            <div class="rate-unit">per hour</div>
+                        </div>
+                        <div class="labor-breakdown">
+                            <div class="breakdown-row">
+                                <span>Base wage:</span>
+                                <span>DKK 245.00</span>
+                            </div>
+                            <div class="breakdown-row highlight">
+                                <span>Weekend supplement (100%):</span>
+                                <span>DKK 245.00</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Social costs (45%):</span>
+                                <span>DKK 57.25</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Overhead:</span>
+                                <span>DKK 30.25</span>
+                            </div>
+                        </div>
+                        <div class="labor-source">
+                            <div class="source-label">Source:</div>
+                            <div class="source-value">TEKNIQ Overenskomst 2024-2027, §13</div>
+                            <div class="source-date">Effective: 1 March 2024</div>
+                        </div>
+                    </div>
+
+                    <!-- Akkord Work -->
+                    <div class="labor-card">
+                        <div class="labor-card-header">
+                            <h3>Akkord (Piece Rate)</h3>
+                            <div class="compliance-badge verified">✓ Union Verified</div>
+                        </div>
+                        <div class="labor-rate-display">
+                            <div class="rate-value">DKK 425.50</div>
+                            <div class="rate-unit">per hour (avg)</div>
+                        </div>
+                        <div class="labor-breakdown">
+                            <div class="breakdown-row">
+                                <span>Base wage:</span>
+                                <span>DKK 245.00</span>
+                            </div>
+                            <div class="breakdown-row highlight">
+                                <span>Akkord supplement (25%):</span>
+                                <span>DKK 61.25</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Social costs (45%):</span>
+                                <span>DKK 89.00</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Overhead:</span>
+                                <span>DKK 30.25</span>
+                            </div>
+                        </div>
+                        <div class="labor-source">
+                            <div class="source-label">Source:</div>
+                            <div class="source-value">TEKNIQ Overenskomst 2024-2027, §8</div>
+                            <div class="source-date">Effective: 1 March 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Union Compliance Info -->
+                <div class="compliance-info">
+                    <div class="info-icon">ℹ️</div>
+                    <div class="info-content">
+                        <h4>Union Compliance Verification</h4>
+                        <p>All labor rates are automatically synchronized with published TEKNIQ wage tariffs and collective bargaining agreements. Rates are updated when new agreements are published to ensure compliance with union requirements.</p>
+                        <p><strong>Last verification:</strong> 1 December 2025 at 08:30</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Units Search View (User Journey 2) -->
+            <div id="units-search-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">Units & Assemblies > Smart Search</div>
+                        <h1>Find the Right Unit, Fast</h1>
+                        <p class="view-description">AI-powered search with filters, favorites, and recently used units</p>
+                    </div>
+                </div>
+
+                <!-- Search Section -->
+                <div class="units-search-section">
+                    <div class="search-bar-large">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="units-search-input" placeholder="Search for units... (e.g., 'toilet installation', 'komplet toilet', 'radiator montering')" class="search-input-large">
+                        <button class="btn-search-ai">
+                            <span class="ai-icon">✨</span>
+                            AI Search
+                        </button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="search-filters">
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <select class="filter-select">
+                                <option value="">All Categories</option>
+                                <option value="plumbing">Plumbing (VVS)</option>
+                                <option value="heating">Heating (Varme)</option>
+                                <option value="sanitation">Sanitation</option>
+                                <option value="ventilation">Ventilation</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Supplier</label>
+                            <select class="filter-select">
+                                <option value="">All Suppliers</option>
+                                <option value="kemp">Kemp & Lauridsen</option>
+                                <option value="ac">AC Nielsen</option>
+                                <option value="vvs">VVS Engros</option>
+                                <option value="dahl">Dahl</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Unit Tier</label>
+                            <select class="filter-select">
+                                <option value="">All Tiers</option>
+                                <option value="standard">Standard</option>
+                                <option value="lean">Lean</option>
+                                <option value="custom">My Custom</option>
+                            </select>
+                        </div>
+                        <button class="btn-filter-clear">Clear Filters</button>
+                    </div>
+                </div>
+
+                <!-- Quick Access Tabs -->
+                <div class="quick-access-tabs">
+                    <button class="quick-tab active" data-tab="all">All Units</button>
+                    <button class="quick-tab" data-tab="favorites">⭐ Favorites (12)</button>
+                    <button class="quick-tab" data-tab="recent">🕐 Recently Used (8)</button>
+                </div>
+
+                <!-- Units Grid -->
+                <div class="units-grid">
+                    <!-- Unit Card 1 - Standard -->
+                    <div class="unit-card" data-unit-id="1">
+                        <div class="unit-card-header">
+                            <div class="unit-tier-badge standard">Standard</div>
+                            <button class="btn-favorite active" title="Remove from favorites">⭐</button>
+                        </div>
+                        <h3 class="unit-title">Toilet Installation Complete</h3>
+                        <p class="unit-description">Complete toilet installation with all materials and labor</p>
+
+                        <div class="unit-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">📦</span>
+                                <span>8 Components</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱️</span>
+                                <span>3.5 hrs Akkord</span>
+                            </div>
+                        </div>
+
+                        <div class="unit-pricing">
+                            <div class="unit-price-main">
+                                <div class="price-label">Total Cost:</div>
+                                <div class="price-value">DKK 4,245</div>
+                            </div>
+                            <div class="unit-price-breakdown">
+                                <div class="price-row">
+                                    <span>Materials:</span>
+                                    <span>DKK 2,895</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Labor:</span>
+                                    <span>DKK 1,350</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="unit-freshness">
+                            <span class="freshness-dot fresh"></span>
+                            <span class="freshness-text">Updated 2 days ago</span>
+                        </div>
+
+                        <div class="unit-actions">
+                            <button class="btn btn-primary-small" onclick="viewUnitDetails(1)">View Details</button>
+                            <button class="btn btn-secondary-small">Add to Estimate</button>
+                        </div>
+                    </div>
+
+                    <!-- Unit Card 2 - Lean -->
+                    <div class="unit-card" data-unit-id="2">
+                        <div class="unit-card-header">
+                            <div class="unit-tier-badge lean">Lean</div>
+                            <button class="btn-favorite" title="Add to favorites">☆</button>
+                        </div>
+                        <h3 class="unit-title">Toilet Installation Lean</h3>
+                        <p class="unit-description">Essential materials only, reduced labor for framework pricing</p>
+
+                        <div class="unit-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">📦</span>
+                                <span>5 Components</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱️</span>
+                                <span>2.5 hrs Akkord</span>
+                            </div>
+                        </div>
+
+                        <div class="unit-pricing">
+                            <div class="unit-price-main">
+                                <div class="price-label">Total Cost:</div>
+                                <div class="price-value lean">DKK 3,120</div>
+                            </div>
+                            <div class="unit-price-breakdown">
+                                <div class="price-row">
+                                    <span>Materials:</span>
+                                    <span>DKK 2,055</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Labor:</span>
+                                    <span>DKK 1,065</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="unit-freshness">
+                            <span class="freshness-dot fresh"></span>
+                            <span class="freshness-text">Updated 1 day ago</span>
+                        </div>
+
+                        <div class="unit-actions">
+                            <button class="btn btn-primary-small" onclick="viewUnitDetails(2)">View Details</button>
+                            <button class="btn btn-secondary-small">Add to Estimate</button>
+                        </div>
+                    </div>
+
+                    <!-- Unit Card 3 - Standard -->
+                    <div class="unit-card" data-unit-id="3">
+                        <div class="unit-card-header">
+                            <div class="unit-tier-badge standard">Standard</div>
+                            <button class="btn-favorite" title="Add to favorites">☆</button>
+                        </div>
+                        <h3 class="unit-title">Radiator Installation w/ Valves</h3>
+                        <p class="unit-description">Radiator with thermostatic valves and mounting hardware</p>
+
+                        <div class="unit-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">📦</span>
+                                <span>6 Components</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱️</span>
+                                <span>2.0 hrs Akkord</span>
+                            </div>
+                        </div>
+
+                        <div class="unit-pricing">
+                            <div class="unit-price-main">
+                                <div class="price-label">Total Cost:</div>
+                                <div class="price-value">DKK 2,850</div>
+                            </div>
+                            <div class="unit-price-breakdown">
+                                <div class="price-row">
+                                    <span>Materials:</span>
+                                    <span>DKK 1,995</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Labor:</span>
+                                    <span>DKK 855</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="unit-freshness">
+                            <span class="freshness-dot aging"></span>
+                            <span class="freshness-text">Updated 15 days ago</span>
+                        </div>
+
+                        <div class="unit-actions">
+                            <button class="btn btn-primary-small" onclick="viewUnitDetails(3)">View Details</button>
+                            <button class="btn btn-secondary-small">Add to Estimate</button>
+                        </div>
+                    </div>
+
+                    <!-- Unit Card 4 - Custom -->
+                    <div class="unit-card custom-unit" data-unit-id="4">
+                        <div class="unit-card-header">
+                            <div class="unit-tier-badge custom">My Custom</div>
+                            <button class="btn-favorite active" title="Remove from favorites">⭐</button>
+                        </div>
+                        <h3 class="unit-title">Kitchen Sink Premium (Modified)</h3>
+                        <p class="unit-description">Your customized version with upgraded faucet</p>
+
+                        <div class="unit-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">📦</span>
+                                <span>7 Components</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱️</span>
+                                <span>3.0 hrs Akkord</span>
+                            </div>
+                            <div class="meta-item usage">
+                                <span class="meta-icon">📈</span>
+                                <span>Used 5 times</span>
+                            </div>
+                        </div>
+
+                        <div class="unit-pricing">
+                            <div class="unit-price-main">
+                                <div class="price-label">Total Cost:</div>
+                                <div class="price-value">DKK 5,460</div>
+                            </div>
+                            <div class="unit-price-breakdown">
+                                <div class="price-row">
+                                    <span>Materials:</span>
+                                    <span>DKK 4,180</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Labor:</span>
+                                    <span>DKK 1,280</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="unit-freshness">
+                            <span class="freshness-dot fresh"></span>
+                            <span class="freshness-text">Last used 3 days ago</span>
+                        </div>
+
+                        <div class="unit-actions">
+                            <button class="btn btn-primary-small" onclick="viewUnitDetails(4)">View Details</button>
+                            <button class="btn btn-secondary-small">Add to Estimate</button>
+                        </div>
+                    </div>
+
+                    <!-- Unit Card 5 - Standard with warning -->
+                    <div class="unit-card" data-unit-id="5">
+                        <div class="unit-card-header">
+                            <div class="unit-tier-badge standard">Standard</div>
+                            <button class="btn-favorite active" title="Remove from favorites">⭐</button>
+                        </div>
+                        <h3 class="unit-title">Underfloor Heating 10m²</h3>
+                        <p class="unit-description">Electric underfloor heating system with thermostat</p>
+
+                        <div class="unit-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">📦</span>
+                                <span>4 Components</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱️</span>
+                                <span>4.5 hrs Akkord</span>
+                            </div>
+                        </div>
+
+                        <div class="unit-pricing">
+                            <div class="unit-price-main">
+                                <div class="price-label">Total Cost:</div>
+                                <div class="price-value warning">DKK 6,890</div>
+                            </div>
+                            <div class="unit-price-breakdown">
+                                <div class="price-row">
+                                    <span>Materials:</span>
+                                    <span>DKK 4,975</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Labor:</span>
+                                    <span>DKK 1,915</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="unit-freshness warning">
+                            <span class="freshness-dot stale"></span>
+                            <span class="freshness-text">Updated 42 days ago - Refresh recommended</span>
+                        </div>
+
+                        <div class="unit-actions">
+                            <button class="btn btn-primary-small" onclick="viewUnitDetails(5)">View Details</button>
+                            <button class="btn btn-secondary-small">Add to Estimate</button>
+                        </div>
+                    </div>
+
+                    <!-- Unit Card 6 - Lean -->
+                    <div class="unit-card" data-unit-id="6">
+                        <div class="unit-card-header">
+                            <div class="unit-tier-badge lean">Lean</div>
+                            <button class="btn-favorite" title="Add to favorites">☆</button>
+                        </div>
+                        <h3 class="unit-title">Shower Drain Installation</h3>
+                        <p class="unit-description">Basic shower drain with essential components</p>
+
+                        <div class="unit-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">📦</span>
+                                <span>3 Components</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱️</span>
+                                <span>1.5 hrs Akkord</span>
+                            </div>
+                        </div>
+
+                        <div class="unit-pricing">
+                            <div class="unit-price-main">
+                                <div class="price-label">Total Cost:</div>
+                                <div class="price-value lean">DKK 1,640</div>
+                            </div>
+                            <div class="unit-price-breakdown">
+                                <div class="price-row">
+                                    <span>Materials:</span>
+                                    <span>DKK 1,000</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Labor:</span>
+                                    <span>DKK 640</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="unit-freshness">
+                            <span class="freshness-dot fresh"></span>
+                            <span class="freshness-text">Updated 4 days ago</span>
+                        </div>
+
+                        <div class="unit-actions">
+                            <button class="btn btn-primary-small" onclick="viewUnitDetails(6)">View Details</button>
+                            <button class="btn btn-secondary-small">Add to Estimate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Units Tiers View (User Journey 2) -->
+            <div id="units-tiers-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">Units & Assemblies > Unit Tiers</div>
+                        <h1>Standard, Lean & Custom Units</h1>
+                        <p class="view-description">Choose the right tier for your business model with visual preview</p>
+                    </div>
+                </div>
+
+                <!-- Tier Explanation Banner -->
+                <div class="tier-explanation">
+                    <div class="explanation-icon">💡</div>
+                    <div class="explanation-content">
+                        <h3>Why Three Tiers?</h3>
+                        <p>Different business models need different pricing approaches. Standard units work for detailed estimates, Lean units enable competitive framework pricing, and Custom units eliminate daily rebuilds.</p>
+                    </div>
+                </div>
+
+                <!-- Tier Comparison Example -->
+                <div class="tier-comparison-header">
+                    <h2>Example: Toilet Installation</h2>
+                    <p>See how the same unit differs across tiers</p>
+                </div>
+
+                <div class="tier-comparison-grid">
+                    <!-- Standard Tier -->
+                    <div class="tier-comparison-card">
+                        <div class="tier-card-header standard">
+                            <h3>Standard Unit</h3>
+                            <div class="tier-badge standard">Premium Quality</div>
+                        </div>
+
+                        <div class="tier-price-display">
+                            <div class="tier-price">DKK 4,245</div>
+                            <div class="tier-breakdown-compact">
+                                <span>Materials: DKK 2,895</span>
+                                <span>Labor: DKK 1,350 (3.5 hrs)</span>
+                            </div>
+                        </div>
+
+                        <div class="tier-features">
+                            <h4>What's Included:</h4>
+                            <ul class="feature-list-check">
+                                <li>✓ Complete toilet unit (premium)</li>
+                                <li>✓ Mounting hardware (full set)</li>
+                                <li>✓ Water supply connections</li>
+                                <li>✓ Drain pipes & fittings</li>
+                                <li>✓ Seat & cover (premium)</li>
+                                <li>✓ Wall fixings & sealant</li>
+                                <li>✓ Isolation valves</li>
+                                <li>✓ Chrome flush pipe</li>
+                            </ul>
+                        </div>
+
+                        <div class="tier-labor">
+                            <h4>Labor (Akkord):</h4>
+                            <ul class="labor-list">
+                                <li>Removal of old toilet: 0.5 hrs</li>
+                                <li>Installation & mounting: 1.5 hrs</li>
+                                <li>Plumbing connections: 1.0 hrs</li>
+                                <li>Testing & adjustments: 0.5 hrs</li>
+                            </ul>
+                        </div>
+
+                        <div class="tier-use-case">
+                            <strong>Best For:</strong> Detailed quotes, premium projects, public sector contracts
+                        </div>
+                    </div>
+
+                    <!-- Lean Tier -->
+                    <div class="tier-comparison-card highlight">
+                        <div class="tier-card-header lean">
+                            <h3>Lean Unit</h3>
+                            <div class="tier-badge lean">Framework Optimized</div>
+                            <div class="savings-badge">Save 27%</div>
+                        </div>
+
+                        <div class="tier-price-display">
+                            <div class="tier-price lean">DKK 3,120</div>
+                            <div class="tier-breakdown-compact">
+                                <span>Materials: DKK 2,055</span>
+                                <span>Labor: DKK 1,065 (2.5 hrs)</span>
+                            </div>
+                        </div>
+
+                        <div class="tier-features">
+                            <h4>What's Included:</h4>
+                            <ul class="feature-list-check">
+                                <li>✓ Complete toilet unit (standard)</li>
+                                <li>✓ Essential mounting hardware</li>
+                                <li>✓ Water supply connections</li>
+                                <li>✓ Drain pipes & fittings</li>
+                                <li>✓ Basic seat & cover</li>
+                            </ul>
+                            <ul class="feature-list-removed">
+                                <li>✗ Wall fixings (customer supplies)</li>
+                                <li>✗ Premium fixtures</li>
+                                <li>✗ Chrome accessories</li>
+                            </ul>
+                        </div>
+
+                        <div class="tier-labor">
+                            <h4>Labor (Akkord):</h4>
+                            <ul class="labor-list">
+                                <li>Installation & mounting: 1.5 hrs</li>
+                                <li>Plumbing connections: 1.0 hrs</li>
+                            </ul>
+                            <p class="labor-note">Assumes existing removal done</p>
+                        </div>
+
+                        <div class="tier-use-case highlight">
+                            <strong>Best For:</strong> Framework pricing, competitive bids, high-volume projects
+                            <div class="customer-ref">Solves: Benny Johansen's framework pricing needs</div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Tier -->
+                    <div class="tier-comparison-card">
+                        <div class="tier-card-header custom">
+                            <h3>Custom Unit</h3>
+                            <div class="tier-badge custom">Your Configuration</div>
+                        </div>
+
+                        <div class="tier-price-display">
+                            <div class="tier-price custom">Variable</div>
+                            <div class="tier-breakdown-compact">
+                                <span>You choose components & labor</span>
+                            </div>
+                        </div>
+
+                        <div class="tier-features">
+                            <h4>How It Works:</h4>
+                            <ul class="feature-list-check">
+                                <li>✓ Start from Standard or Lean</li>
+                                <li>✓ Add/remove components</li>
+                                <li>✓ Adjust labor times</li>
+                                <li>✓ Save for reuse</li>
+                                <li>✓ Build personal library</li>
+                            </ul>
+                        </div>
+
+                        <div class="tier-custom-example">
+                            <h4>Example Modification:</h4>
+                            <div class="custom-mod">
+                                <span class="mod-action">Upgrade:</span>
+                                <span class="mod-detail">Premium flush mechanism (+DKK 280)</span>
+                            </div>
+                            <div class="custom-mod">
+                                <span class="mod-action">Add:</span>
+                                <span class="mod-detail">Soft-close seat (+DKK 195)</span>
+                            </div>
+                            <div class="custom-mod">
+                                <span class="mod-action">Adjust:</span>
+                                <span class="mod-detail">Labor +0.5 hrs (complex install)</span>
+                            </div>
+                            <div class="custom-total">
+                                <strong>New Total: DKK 4,720</strong>
+                            </div>
+                        </div>
+
+                        <div class="tier-use-case">
+                            <strong>Best For:</strong> Repeat custom configs, unique requirements, learning from past projects
+                            <div class="customer-ref">Solves: Patrick's daily rebuild problem</div>
+                        </div>
+
+                        <button class="btn btn-primary">Create Custom Unit</button>
+                    </div>
+                </div>
+
+                <!-- More Examples Section -->
+                <div class="more-examples-section">
+                    <h2>More Unit Comparisons</h2>
+                    <div class="examples-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Unit Type</th>
+                                    <th>Standard</th>
+                                    <th>Lean</th>
+                                    <th>Savings</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Radiator Installation</strong></td>
+                                    <td>DKK 2,850</td>
+                                    <td class="lean-price">DKK 2,140</td>
+                                    <td class="savings">-25%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kitchen Sink</strong></td>
+                                    <td>DKK 3,990</td>
+                                    <td class="lean-price">DKK 2,850</td>
+                                    <td class="savings">-29%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Shower Installation</strong></td>
+                                    <td>DKK 8,500</td>
+                                    <td class="lean-price">DKK 6,200</td>
+                                    <td class="savings">-27%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bathtub Replacement</strong></td>
+                                    <td>DKK 12,400</td>
+                                    <td class="lean-price">DKK 8,900</td>
+                                    <td class="savings">-28%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Units View (User Journey 2) -->
+            <div id="units-custom-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">Units & Assemblies > Custom Units</div>
+                        <h1>Save & Reuse Your Custom Units</h1>
+                        <p class="view-description">No more daily rebuilds - save modifications and build your personal library</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <span class="icon">➕</span>
+                            Create New Custom Unit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Problem Statement Banner -->
+                <div class="problem-banner">
+                    <div class="problem-icon">⚠️</div>
+                    <div class="problem-content">
+                        <h3>Patrick's Problem: Daily Rebuilds</h3>
+                        <p>"I modify units every project but never save them - rebuild from scratch each time. I know I'm wasting time but never learned how to save modifications."</p>
+                        <p class="solution-text"><strong>Solution:</strong> Save any modified unit to your personal library for instant reuse.</p>
+                    </div>
+                </div>
+
+                <!-- My Custom Units Library -->
+                <div class="custom-units-section">
+                    <div class="section-title-bar">
+                        <h2>My Custom Units (14)</h2>
+                        <div class="sort-controls">
+                            <label>Sort by:</label>
+                            <select class="sort-select">
+                                <option value="recent">Recently Used</option>
+                                <option value="name">Name A-Z</option>
+                                <option value="cost">Price: Low to High</option>
+                                <option value="usage">Most Used</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="custom-units-grid">
+                        <!-- Custom Unit 1 -->
+                        <div class="custom-unit-card">
+                            <div class="custom-card-header">
+                                <h3>Kitchen Sink Premium (My Version)</h3>
+                                <div class="custom-actions">
+                                    <button class="btn-icon" title="Edit">✏️</button>
+                                    <button class="btn-icon" title="Duplicate">📋</button>
+                                    <button class="btn-icon" title="Delete">🗑️</button>
+                                </div>
+                            </div>
+
+                            <div class="custom-badge-row">
+                                <div class="base-badge">Based on: Standard</div>
+                                <div class="usage-badge">Used 5 times</div>
+                            </div>
+
+                            <div class="custom-modifications">
+                                <h4>Your Modifications:</h4>
+                                <ul class="mod-list">
+                                    <li><span class="mod-type add">+</span> Upgraded faucet (Grohe) +DKK 890</li>
+                                    <li><span class="mod-type add">+</span> Waste disposal unit +DKK 580</li>
+                                    <li><span class="mod-type adjust">±</span> Labor time +0.5 hrs</li>
+                                </ul>
+                            </div>
+
+                            <div class="custom-pricing">
+                                <div class="price-comparison">
+                                    <div class="original-price">
+                                        <span class="label">Original:</span>
+                                        <span class="value">DKK 3,990</span>
+                                    </div>
+                                    <div class="arrow">→</div>
+                                    <div class="custom-price">
+                                        <span class="label">Your Unit:</span>
+                                        <span class="value">DKK 5,460</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="custom-meta">
+                                <span>Created: 23 Nov 2025</span>
+                                <span>Last used: 3 days ago</span>
+                            </div>
+
+                            <div class="custom-unit-actions">
+                                <button class="btn btn-primary-small">Add to Estimate</button>
+                                <button class="btn btn-secondary-small">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Unit 2 -->
+                        <div class="custom-unit-card">
+                            <div class="custom-card-header">
+                                <h3>Toilet w/ Bidet Function</h3>
+                                <div class="custom-actions">
+                                    <button class="btn-icon" title="Edit">✏️</button>
+                                    <button class="btn-icon" title="Duplicate">📋</button>
+                                    <button class="btn-icon" title="Delete">🗑️</button>
+                                </div>
+                            </div>
+
+                            <div class="custom-badge-row">
+                                <div class="base-badge">Based on: Standard</div>
+                                <div class="usage-badge">Used 3 times</div>
+                            </div>
+
+                            <div class="custom-modifications">
+                                <h4>Your Modifications:</h4>
+                                <ul class="mod-list">
+                                    <li><span class="mod-type add">+</span> Bidet attachment +DKK 1,240</li>
+                                    <li><span class="mod-type add">+</span> Water supply T-connector +DKK 85</li>
+                                    <li><span class="mod-type adjust">±</span> Installation +1.0 hrs</li>
+                                </ul>
+                            </div>
+
+                            <div class="custom-pricing">
+                                <div class="price-comparison">
+                                    <div class="original-price">
+                                        <span class="label">Original:</span>
+                                        <span class="value">DKK 4,245</span>
+                                    </div>
+                                    <div class="arrow">→</div>
+                                    <div class="custom-price">
+                                        <span class="label">Your Unit:</span>
+                                        <span class="value">DKK 5,570</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="custom-meta">
+                                <span>Created: 18 Nov 2025</span>
+                                <span>Last used: 8 days ago</span>
+                            </div>
+
+                            <div class="custom-unit-actions">
+                                <button class="btn btn-primary-small">Add to Estimate</button>
+                                <button class="btn btn-secondary-small">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Unit 3 -->
+                        <div class="custom-unit-card">
+                            <div class="custom-card-header">
+                                <h3>Quick Radiator (No Valves)</h3>
+                                <div class="custom-actions">
+                                    <button class="btn-icon" title="Edit">✏️</button>
+                                    <button class="btn-icon" title="Duplicate">📋</button>
+                                    <button class="btn-icon" title="Delete">🗑️</button>
+                                </div>
+                            </div>
+
+                            <div class="custom-badge-row">
+                                <div class="base-badge">Based on: Lean</div>
+                                <div class="usage-badge">Used 12 times</div>
+                            </div>
+
+                            <div class="custom-modifications">
+                                <h4>Your Modifications:</h4>
+                                <ul class="mod-list">
+                                    <li><span class="mod-type remove">-</span> Thermostatic valves -DKK 340</li>
+                                    <li><span class="mod-type adjust">±</span> Labor time -0.5 hrs</li>
+                                </ul>
+                            </div>
+
+                            <div class="custom-pricing">
+                                <div class="price-comparison">
+                                    <div class="original-price">
+                                        <span class="label">Original:</span>
+                                        <span class="value">DKK 2,140</span>
+                                    </div>
+                                    <div class="arrow">→</div>
+                                    <div class="custom-price">
+                                        <span class="label">Your Unit:</span>
+                                        <span class="value">DKK 1,800</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="custom-meta">
+                                <span>Created: 05 Oct 2025</span>
+                                <span>Last used: Yesterday</span>
+                            </div>
+
+                            <div class="custom-unit-actions">
+                                <button class="btn btn-primary-small">Add to Estimate</button>
+                                <button class="btn btn-secondary-small">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save Workflow Guide -->
+                <div class="save-workflow-guide">
+                    <h2>How to Save Your Modifications</h2>
+                    <div class="workflow-steps">
+                        <div class="workflow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Modify Any Unit</h4>
+                                <p>Add/remove components or adjust labor in unit details</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Click "Save as My Unit"</h4>
+                                <p>Prompted automatically when closing modified units</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Name & Reuse Forever</h4>
+                                <p>Access from "My Custom Units" or search</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tender Upload View (User Journey 3) -->
+            <div id="tender-upload-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">AI Tender Import > Upload Tender</div>
+                        <h1>Upload Tender Document</h1>
+                        <p class="view-description">AI-powered tender import - save 10-17 hours per week on manual entry</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <span class="icon">📋</span>
+                            View History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Impact Banner -->
+                <div class="impact-banner">
+                    <div class="impact-stat">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Average Time Saved</div>
+                            <div class="stat-value">12.5 hours per tender</div>
+                        </div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Parsing Accuracy</div>
+                            <div class="stat-value">93% average</div>
+                        </div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Tenders Processed</div>
+                            <div class="stat-value">847 this month</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Zone -->
+                <div class="upload-container">
+                    <div class="upload-zone" id="tender-upload-zone">
+                        <div class="upload-icon">📤</div>
+                        <h2>Drag & Drop Your Tender Document</h2>
+                        <p class="upload-description">Or click to browse files</p>
+
+                        <div class="supported-formats">
+                            <span class="format-badge">PDF</span>
+                            <span class="format-badge">Excel</span>
+                            <span class="format-badge">CSV</span>
+                        </div>
+
+                        <input type="file" id="tender-file-input" accept=".pdf,.xlsx,.xls,.csv" style="display: none;">
+
+                        <button class="btn btn-primary-large" onclick="document.getElementById('tender-file-input').click()">
+                            Choose File
+                        </button>
+                    </div>
+
+                    <!-- Format Support Details -->
+                    <div class="format-support-grid">
+                        <div class="format-card">
+                            <div class="format-icon">📄</div>
+                            <h3>PDF Documents</h3>
+                            <ul class="format-features">
+                                <li>Standard Danish tender formats</li>
+                                <li>Multi-page support</li>
+                                <li>Table extraction</li>
+                                <li>OCR for scanned documents</li>
+                            </ul>
+                        </div>
+                        <div class="format-card">
+                            <div class="format-icon">📊</div>
+                            <h3>Excel Files</h3>
+                            <ul class="format-features">
+                                <li>XLS & XLSX formats</li>
+                                <li>Multiple sheets supported</li>
+                                <li>Formula evaluation</li>
+                                <li>Preserves calculations</li>
+                            </ul>
+                        </div>
+                        <div class="format-card">
+                            <div class="format-icon">📋</div>
+                            <h3>CSV Files</h3>
+                            <ul class="format-features">
+                                <li>Comma-separated values</li>
+                                <li>Danish characters (Æ/Ø/Å)</li>
+                                <li>UTF-8 encoding</li>
+                                <li>Custom delimiters</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Uploads -->
+                <div class="recent-uploads-section">
+                    <h2>Recent Uploads</h2>
+                    <div class="recent-uploads-list">
+                        <div class="recent-upload-item">
+                            <div class="upload-file-icon">📄</div>
+                            <div class="upload-details">
+                                <div class="upload-name">Bathroom Renovation Project - Tender 2024.pdf</div>
+                                <div class="upload-meta">847 lines imported • 94% accuracy • 14.2 hours saved</div>
+                            </div>
+                            <div class="upload-time">2 hours ago</div>
+                            <button class="btn btn-secondary-small">View</button>
+                        </div>
+                        <div class="recent-upload-item">
+                            <div class="upload-file-icon">📊</div>
+                            <div class="upload-details">
+                                <div class="upload-name">Kitchen_Installation_Tender_Jan2024.xlsx</div>
+                                <div class="upload-meta">523 lines imported • 91% accuracy • 8.7 hours saved</div>
+                            </div>
+                            <div class="upload-time">Yesterday</div>
+                            <button class="btn btn-secondary-small">View</button>
+                        </div>
+                        <div class="recent-upload-item">
+                            <div class="upload-file-icon">📄</div>
+                            <div class="upload-details">
+                                <div class="upload-name">VVS_Framework_Agreement_Q4.pdf</div>
+                                <div class="upload-meta">1,247 lines imported • 96% accuracy • 20.8 hours saved</div>
+                            </div>
+                            <div class="upload-time">3 days ago</div>
+                            <button class="btn btn-secondary-small">View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tender Processing View -->
+            <div id="tender-processing-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">AI Tender Import > AI Processing</div>
+                        <h1>Processing Tender Document</h1>
+                        <p class="view-description">AI is analyzing your tender and extracting line items</p>
+                    </div>
+                </div>
+
+                <!-- Processing Animation Container -->
+                <div class="processing-container">
+                    <div class="processing-card">
+                        <!-- File Info -->
+                        <div class="processing-file-info">
+                            <div class="file-icon-large">📄</div>
+                            <div class="file-details">
+                                <h2>Bathroom_Renovation_Tender_2024.pdf</h2>
+                                <div class="file-meta">2.4 MB • 15 pages • Uploaded just now</div>
+                            </div>
+                        </div>
+
+                        <!-- Processing Steps -->
+                        <div class="processing-steps">
+                            <div class="processing-step completed">
+                                <div class="step-indicator">
+                                    <div class="step-icon">✓</div>
+                                </div>
+                                <div class="step-content">
+                                    <h3>Document Upload</h3>
+                                    <p>File received and validated</p>
+                                    <div class="step-time">Completed in 0.3s</div>
+                                </div>
+                            </div>
+
+                            <div class="processing-step active">
+                                <div class="step-indicator">
+                                    <div class="step-spinner"></div>
+                                </div>
+                                <div class="step-content">
+                                    <h3>AI Text Extraction</h3>
+                                    <p>Parsing document structure and extracting tables</p>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 67%;"></div>
+                                    </div>
+                                    <div class="step-time">67% complete</div>
+                                </div>
+                            </div>
+
+                            <div class="processing-step pending">
+                                <div class="step-indicator">
+                                    <div class="step-icon">3</div>
+                                </div>
+                                <div class="step-content">
+                                    <h3>Line Item Recognition</h3>
+                                    <p>Identifying descriptions, quantities, and units</p>
+                                </div>
+                            </div>
+
+                            <div class="processing-step pending">
+                                <div class="step-indicator">
+                                    <div class="step-icon">4</div>
+                                </div>
+                                <div class="step-content">
+                                    <h3>Confidence Analysis</h3>
+                                    <p>Scoring accuracy and flagging items for review</p>
+                                </div>
+                            </div>
+
+                            <div class="processing-step pending">
+                                <div class="step-indicator">
+                                    <div class="step-icon">5</div>
+                                </div>
+                                <div class="step-content">
+                                    <h3>Preview Generation</h3>
+                                    <p>Preparing editable preview table</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Stats -->
+                        <div class="processing-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">247</div>
+                                <div class="stat-label">Lines Detected</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">15</div>
+                                <div class="stat-label">Pages Analyzed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">~11.5h</div>
+                                <div class="stat-label">Est. Time Saved</div>
+                            </div>
+                        </div>
+
+                        <!-- Cancel Button -->
+                        <div class="processing-actions">
+                            <button class="btn btn-secondary">Cancel Processing</button>
+                        </div>
+                    </div>
+
+                    <!-- Tips Sidebar -->
+                    <div class="processing-tips">
+                        <h3>💡 Pro Tips</h3>
+                        <ul class="tips-list">
+                            <li>Processing typically takes 30-60 seconds for standard tenders</li>
+                            <li>You'll be able to review and correct any uncertain items</li>
+                            <li>High-confidence items can be bulk-approved instantly</li>
+                            <li>Manual entry fallback available for any problematic lines</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tender Preview & Correct View -->
+            <div id="tender-preview-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">AI Tender Import > Preview & Correct</div>
+                        <h1>Review Extracted Line Items</h1>
+                        <p class="view-description">Review and correct parsed tender lines before importing to estimate</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">
+                            <span class="icon">⬇️</span>
+                            Export to Excel
+                        </button>
+                        <button class="btn btn-primary" onclick="importTenderLines()">
+                            <span class="icon">✓</span>
+                            Import All Lines
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Confidence Summary -->
+                <div class="confidence-summary">
+                    <div class="confidence-card high-confidence">
+                        <div class="confidence-icon">✅</div>
+                        <div class="confidence-content">
+                            <div class="confidence-number">231</div>
+                            <div class="confidence-label">High Confidence</div>
+                            <div class="confidence-desc">90%+ accuracy</div>
+                        </div>
+                        <button class="btn btn-success-small" onclick="acceptAllHighConfidence()">Accept All</button>
+                    </div>
+                    <div class="confidence-card medium-confidence">
+                        <div class="confidence-icon">⚠️</div>
+                        <div class="confidence-content">
+                            <div class="confidence-number">14</div>
+                            <div class="confidence-label">Review Needed</div>
+                            <div class="confidence-desc">70-90% accuracy</div>
+                        </div>
+                        <button class="btn btn-warning-small" onclick="showReviewItems()">Review</button>
+                    </div>
+                    <div class="confidence-card low-confidence">
+                        <div class="confidence-icon">❌</div>
+                        <div class="confidence-content">
+                            <div class="confidence-number">2</div>
+                            <div class="confidence-label">Errors Detected</div>
+                            <div class="confidence-desc">&lt;70% accuracy</div>
+                        </div>
+                        <button class="btn btn-error-small" onclick="showErrorItems()">Fix</button>
+                    </div>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="tender-filter-tabs">
+                    <button class="tender-tab active" data-filter="all">All Lines (247)</button>
+                    <button class="tender-tab" data-filter="high">✅ High Confidence (231)</button>
+                    <button class="tender-tab" data-filter="review">⚠️ Needs Review (14)</button>
+                    <button class="tender-tab" data-filter="error">❌ Errors (2)</button>
+                </div>
+
+                <!-- Preview Table -->
+                <div class="tender-preview-table">
+                    <table class="editable-tender-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">
+                                    <input type="checkbox" id="select-all-lines">
+                                </th>
+                                <th style="width: 50px;">Line</th>
+                                <th style="width: 70px;">Status</th>
+                                <th style="width: 400px;">Description</th>
+                                <th style="width: 100px;">Quantity</th>
+                                <th style="width: 100px;">Unit</th>
+                                <th style="width: 120px;">Unit Price</th>
+                                <th style="width: 120px;">Total</th>
+                                <th style="width: 100px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- High Confidence Row Example -->
+                            <tr class="tender-row high-confidence-row" data-confidence="high">
+                                <td><input type="checkbox" class="row-checkbox"></td>
+                                <td class="line-number">1</td>
+                                <td>
+                                    <span class="confidence-badge high">✅ 96%</span>
+                                </td>
+                                <td class="editable-cell" contenteditable="true">
+                                    PEX rør 16mm x 100m til varmeinstallation
+                                </td>
+                                <td class="editable-cell" contenteditable="true">3</td>
+                                <td class="editable-cell" contenteditable="true">stk</td>
+                                <td class="editable-cell" contenteditable="true">DKK 1,245</td>
+                                <td class="total-cell">DKK 3,735</td>
+                                <td>
+                                    <button class="btn-icon-small" title="Edit" onclick="editTenderLine(1)">✏️</button>
+                                    <button class="btn-icon-small" title="Delete" onclick="deleteTenderLine(1)">🗑️</button>
+                                </td>
+                            </tr>
+
+                            <!-- High Confidence Row 2 -->
+                            <tr class="tender-row high-confidence-row" data-confidence="high">
+                                <td><input type="checkbox" class="row-checkbox"></td>
+                                <td class="line-number">2</td>
+                                <td>
+                                    <span class="confidence-badge high">✅ 94%</span>
+                                </td>
+                                <td class="editable-cell" contenteditable="true">
+                                    Kobberrør 22mm x 5m til varmtvandsledning
+                                </td>
+                                <td class="editable-cell" contenteditable="true">12</td>
+                                <td class="editable-cell" contenteditable="true">stk</td>
+                                <td class="editable-cell" contenteditable="true">DKK 342</td>
+                                <td class="total-cell">DKK 4,104</td>
+                                <td>
+                                    <button class="btn-icon-small" title="Edit" onclick="editTenderLine(2)">✏️</button>
+                                    <button class="btn-icon-small" title="Delete" onclick="deleteTenderLine(2)">🗑️</button>
+                                </td>
+                            </tr>
+
+                            <!-- Review Needed Row -->
+                            <tr class="tender-row review-needed-row" data-confidence="review">
+                                <td><input type="checkbox" class="row-checkbox"></td>
+                                <td class="line-number">3</td>
+                                <td>
+                                    <span class="confidence-badge medium">⚠️ 78%</span>
+                                </td>
+                                <td class="editable-cell" contenteditable="true">
+                                    Radiatorventil 1/2" vinkelmodell med termostat
+                                </td>
+                                <td class="editable-cell warning" contenteditable="true" title="Low confidence - please verify">8</td>
+                                <td class="editable-cell" contenteditable="true">stk</td>
+                                <td class="editable-cell" contenteditable="true">DKK 156</td>
+                                <td class="total-cell">DKK 1,248</td>
+                                <td>
+                                    <button class="btn-icon-small" title="Edit" onclick="editTenderLine(3)">✏️</button>
+                                    <button class="btn-icon-small" title="Delete" onclick="deleteTenderLine(3)">🗑️</button>
+                                </td>
+                            </tr>
+
+                            <!-- Error Row -->
+                            <tr class="tender-row error-row" data-confidence="error">
+                                <td><input type="checkbox" class="row-checkbox"></td>
+                                <td class="line-number">4</td>
+                                <td>
+                                    <span class="confidence-badge low">❌ 45%</span>
+                                </td>
+                                <td class="editable-cell error" contenteditable="true" title="Parsing error - please correct">
+                                    [Unable to parse - manual entry required]
+                                </td>
+                                <td class="editable-cell error" contenteditable="true">?</td>
+                                <td class="editable-cell error" contenteditable="true">?</td>
+                                <td class="editable-cell error" contenteditable="true">DKK 0</td>
+                                <td class="total-cell">DKK 0</td>
+                                <td>
+                                    <button class="btn-icon-small" title="Edit" onclick="editTenderLine(4)">✏️</button>
+                                    <button class="btn-icon-small" title="Delete" onclick="deleteTenderLine(4)">🗑️</button>
+                                </td>
+                            </tr>
+
+                            <!-- High Confidence Row 3 -->
+                            <tr class="tender-row high-confidence-row" data-confidence="high">
+                                <td><input type="checkbox" class="row-checkbox"></td>
+                                <td class="line-number">5</td>
+                                <td>
+                                    <span class="confidence-badge high">✅ 97%</span>
+                                </td>
+                                <td class="editable-cell" contenteditable="true">
+                                    Messingelbow 15mm 90° til vandrørsamling
+                                </td>
+                                <td class="editable-cell" contenteditable="true">24</td>
+                                <td class="editable-cell" contenteditable="true">stk</td>
+                                <td class="editable-cell" contenteditable="true">DKK 23.50</td>
+                                <td class="total-cell">DKK 564</td>
+                                <td>
+                                    <button class="btn-icon-small" title="Edit" onclick="editTenderLine(5)">✏️</button>
+                                    <button class="btn-icon-small" title="Delete" onclick="deleteTenderLine(5)">🗑️</button>
+                                </td>
+                            </tr>
+
+                            <!-- More rows indicator -->
+                            <tr class="more-rows-indicator">
+                                <td colspan="9" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                    + 242 more lines (scroll to view all)
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bulk Actions Footer -->
+                <div class="tender-bulk-actions">
+                    <div class="selection-info">
+                        <span id="selected-count">0 lines selected</span>
+                    </div>
+                    <div class="bulk-actions-buttons">
+                        <button class="btn btn-secondary" onclick="deselectAll()">Deselect All</button>
+                        <button class="btn btn-secondary" onclick="deleteSelected()">Delete Selected</button>
+                        <button class="btn btn-primary" onclick="importSelected()">Import Selected</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tender Import Success View -->
+            <div id="tender-success-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <div class="breadcrumb">AI Tender Import > Import Complete</div>
+                        <h1>Import Successful!</h1>
+                        <p class="view-description">Your tender lines have been imported to the estimate</p>
+                    </div>
+                </div>
+
+                <!-- Success Animation -->
+                <div class="success-container">
+                    <div class="success-card">
+                        <div class="success-icon-large">
+                            <div class="checkmark-circle">
+                                <div class="checkmark">✓</div>
+                            </div>
+                        </div>
+
+                        <h2>247 Lines Successfully Imported</h2>
+                        <p class="success-subtitle">Bathroom_Renovation_Tender_2024.pdf</p>
+
+                        <!-- Time Saved Highlight -->
+                        <div class="time-saved-banner">
+                            <div class="time-icon">⚡</div>
+                            <div class="time-content">
+                                <div class="time-label">Time Saved vs Manual Entry</div>
+                                <div class="time-value">11.8 hours</div>
+                            </div>
+                        </div>
+
+                        <!-- Import Stats Grid -->
+                        <div class="import-stats-grid">
+                            <div class="import-stat">
+                                <div class="stat-value-large">247</div>
+                                <div class="stat-label">Total Lines</div>
+                            </div>
+                            <div class="import-stat">
+                                <div class="stat-value-large">93%</div>
+                                <div class="stat-label">Average Accuracy</div>
+                            </div>
+                            <div class="import-stat">
+                                <div class="stat-value-large">42s</div>
+                                <div class="stat-label">Processing Time</div>
+                            </div>
+                            <div class="import-stat">
+                                <div class="stat-value-large">14</div>
+                                <div class="stat-label">Manual Corrections</div>
+                            </div>
+                        </div>
+
+                        <!-- Confidence Breakdown -->
+                        <div class="confidence-breakdown">
+                            <h3>Confidence Breakdown</h3>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-segment high" style="width: 93.5%;" title="231 lines - High confidence">
+                                    <span class="segment-label">231 High</span>
+                                </div>
+                                <div class="breakdown-segment medium" style="width: 5.7%;" title="14 lines - Review needed">
+                                    <span class="segment-label">14</span>
+                                </div>
+                                <div class="breakdown-segment low" style="width: 0.8%;" title="2 lines - Errors">
+                                    <span class="segment-label">2</span>
+                                </div>
+                            </div>
+                            <div class="breakdown-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color high"></div>
+                                    <span>High Confidence (93.5%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color medium"></div>
+                                    <span>Review Needed (5.7%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color low"></div>
+                                    <span>Errors (0.8%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Next Steps -->
+                        <div class="next-steps">
+                            <h3>What's Next?</h3>
+                            <div class="next-steps-list">
+                                <div class="next-step-item">
+                                    <div class="step-icon">1</div>
+                                    <div class="step-text">Review the imported lines in your estimate</div>
+                                </div>
+                                <div class="next-step-item">
+                                    <div class="step-icon">2</div>
+                                    <div class="step-text">Product matching will run automatically</div>
+                                </div>
+                                <div class="next-step-item">
+                                    <div class="step-icon">3</div>
+                                    <div class="step-text">Complete your estimate as usual</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="success-actions">
+                            <button class="btn btn-secondary-large" onclick="showTenderUpload()">
+                                Import Another Tender
+                            </button>
+                            <button class="btn btn-primary-large">
+                                Go to Estimate →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modals (existing modals preserved) -->
+        <!-- Rebate Breakdown Modal -->
+        <div id="rebate-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Rebate Breakdown</h2>
+                    <button class="modal-close" onclick="closeModal('rebate-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="rebate-detail">
+                        <h3 id="rebate-material-name">PEX Pipe 16mm x 100m</h3>
+                        <div class="rebate-calc">
+                            <div class="calc-row total">
+                                <span>List Price:</span>
+                                <span class="value">DKK 1,518.00</span>
+                            </div>
+                            <div class="calc-row discount">
+                                <span>Rebate (18%):</span>
+                                <span class="value negative">- DKK 273.24</span>
+                            </div>
+                            <div class="calc-divider"></div>
+                            <div class="calc-row final">
+                                <span>Cost Price:</span>
+                                <span class="value">DKK 1,244.76</span>
+                            </div>
+                        </div>
+                        <div class="rebate-source">
+                            <div class="source-row">
+                                <span class="label">Agreement Source:</span>
+                                <span class="value">Kemp & Lauridsen Annual Agreement 2025</span>
+                            </div>
+                            <div class="source-row">
+                                <span class="label">Rebate Type:</span>
+                                <span class="value">Volume-based discount (Tier 2)</span>
+                            </div>
+                            <div class="source-row">
+                                <span class="label">Valid Until:</span>
+                                <span class="value">31 December 2025</span>
+                            </div>
+                            <div class="source-row">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">3 days ago via DataHub</span>
+                            </div>
+                        </div>
+                        <div class="override-section">
+                            <button class="btn btn-secondary">
+                                Override Rebate for Special Case
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supplier Comparison Modal -->
+        <div id="comparison-modal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h2>Compare Suppliers</h2>
+                    <button class="modal-close" onclick="closeModal('comparison-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="comparison-header">
+                        <h3 id="comparison-material-name">PEX Pipe 16mm x 100m</h3>
+                    </div>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Supplier</th>
+                                <th>Cost Price</th>
+                                <th>List Price</th>
+                                <th>Rebate</th>
+                                <th>Lead Time</th>
+                                <th>Availability</th>
+                                <th>Delivery Cost</th>
+                                <th>Total Cost</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="best-price">
+                                <td>
+                                    <div class="supplier-cell">
+                                        <strong>Kemp & Lauridsen</strong>
+                                        <span class="current-badge">Current</span>
+                                    </div>
+                                </td>
+                                <td><strong>DKK 1,245</strong></td>
+                                <td>DKK 1,518</td>
+                                <td>18%</td>
+                                <td>2-3 days</td>
+                                <td><span class="availability in-stock">✓ In Stock</span></td>
+                                <td>DKK 150</td>
+                                <td><strong>DKK 1,395</strong></td>
+                                <td>
+                                    <button class="btn btn-primary-small">Select</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="supplier-cell">
+                                        <strong>AC Nielsen</strong>
+                                    </div>
+                                </td>
+                                <td><strong>DKK 1,320</strong></td>
+                                <td>DKK 1,500</td>
+                                <td>12%</td>
+                                <td>1-2 days</td>
+                                <td><span class="availability in-stock">✓ In Stock</span></td>
+                                <td>DKK 0</td>
+                                <td><strong>DKK 1,320</strong><span class="best-badge">Best Total</span></td>
+                                <td>
+                                    <button class="btn btn-primary-small">Select</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="supplier-cell">
+                                        <strong>VVS Engros</strong>
+                                    </div>
+                                </td>
+                                <td><strong>DKK 1,380</strong></td>
+                                <td>DKK 1,550</td>
+                                <td>11%</td>
+                                <td>3-5 days</td>
+                                <td><span class="availability low-stock">⚠️ Low Stock</span></td>
+                                <td>DKK 200</td>
+                                <td><strong>DKK 1,580</strong></td>
+                                <td>
+                                    <button class="btn btn-primary-small">Select</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="comparison-note">
+                        <strong>Note:</strong> Prices shown include your negotiated rebates. Lead times are estimates based on current availability.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Price Refresh Modal -->
+        <div id="refresh-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Refresh Prices</h2>
+                    <button class="modal-close" onclick="closeModal('refresh-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="refresh-info">
+                        <p>Found <strong>12 materials</strong> with stale prices (>30 days old) and <strong>38 materials</strong> with aging prices (7-30 days old).</p>
+                    </div>
+                    <div class="refresh-options">
+                        <div class="option-card" onclick="selectRefreshOption('stale')">
+                            <input type="radio" name="refresh-option" id="refresh-stale" checked>
+                            <label for="refresh-stale">
+                                <h4>Refresh Stale Prices Only</h4>
+                                <p>Update 12 materials older than 30 days</p>
+                            </label>
+                        </div>
+                        <div class="option-card" onclick="selectRefreshOption('aging')">
+                            <input type="radio" name="refresh-option" id="refresh-aging">
+                            <label for="refresh-aging">
+                                <h4>Refresh Stale + Aging Prices</h4>
+                                <p>Update 50 materials (stale + aging)</p>
+                            </label>
+                        </div>
+                        <div class="option-card" onclick="selectRefreshOption('all')">
+                            <input type="radio" name="refresh-option" id="refresh-all">
+                            <label for="refresh-all">
+                                <h4>Refresh All Prices</h4>
+                                <p>Update all 174 materials</p>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary" onclick="closeModal('refresh-modal')">Cancel</button>
+                        <button class="btn btn-primary" onclick="startPriceRefresh()">
+                            <span class="icon">🔄</span>
+                            Start Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Price Change Results Modal -->
+        <div id="price-change-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Price Changes Detected</h2>
+                    <button class="modal-close" onclick="closeModal('price-change-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="price-changes">
+                        <div class="change-row decrease">
+                            <div class="change-material">
+                                <strong>PEX Pipe 16mm x 100m</strong>
+                                <span class="supplier">Kemp & Lauridsen</span>
+                            </div>
+                            <div class="change-prices">
+                                <span class="old-price">DKK 1,245</span>
+                                <span class="arrow">→</span>
+                                <span class="new-price">DKK 1,175</span>
+                                <span class="change-percent decrease">-5.6%</span>
+                            </div>
+                        </div>
+                        <div class="change-row increase">
+                            <div class="change-material">
+                                <strong>Copper Pipe 22mm x 5m</strong>
+                                <span class="supplier">AC Nielsen</span>
+                            </div>
+                            <div class="change-prices">
+                                <span class="old-price">DKK 342</span>
+                                <span class="arrow">→</span>
+                                <span class="new-price">DKK 368</span>
+                                <span class="change-percent increase">+7.6%</span>
+                            </div>
+                        </div>
+                        <div class="change-row no-change">
+                            <div class="change-material">
+                                <strong>Radiator Valve 1/2" Angled</strong>
+                                <span class="supplier">VVS Engros</span>
+                            </div>
+                            <div class="change-prices">
+                                <span class="old-price">DKK 156</span>
+                                <span class="arrow">→</span>
+                                <span class="new-price">DKK 156</span>
+                                <span class="change-percent no-change">No change</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" onclick="closeModal('price-change-modal')">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
